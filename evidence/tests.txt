@@ -2,39 +2,41 @@
 > umbra-observatory@1.0.0 test
 > node --test tests/*.test.cjs
 
-✔ tangent (9.088514ms)
-✔ negative half rounds upward (19.031729ms)
-✔ submillisecond hit (5.373674ms)
-✔ reject duplicate (6.590361ms)
-✔ reject humidity (4.168544ms)
-✔ reject missing (4.659075ms)
-✔ reject speed (0.997175ms)
-✔ reject radius (0.313904ms)
-✔ reject weight (12.796924ms)
-✔ reject cost (12.646667ms)
-✔ all excluded (3.839468ms)
-✔ held out only (19.390971ms)
-✔ early verdict (1.177187ms)
-✔ publication (1.402919ms)
-✔ subtract clock (2.537322ms)
-✔ cloud preserves prior (1.326252ms)
-✔ revision replaces (0.131439ms)
-✔ early seal (1.756141ms)
-✔ immutable (0.515328ms)
-✔ extreme evidence (0.50331ms)
-✔ seed 17 independent subset oracle (167.88403ms)
-✔ central transit (8.573216ms)
-✔ outside disk (0.43696ms)
-✔ forecast range (4.207173ms)
-✔ initial distribution (2.309507ms)
-✔ plan budget (197.219518ms)
-✔ draft keeps previous state (101.275168ms)
-✔ duplicate site (48.47596ms)
-ℹ tests 28
+✔ tangent (1.511388ms)
+✔ negative half rounds upward (0.147032ms)
+✔ submillisecond hit (0.332782ms)
+✔ reject duplicate (0.633835ms)
+✔ reject humidity (5.663377ms)
+✔ reject missing (0.415226ms)
+✔ reject speed (0.154192ms)
+✔ reject radius (0.184949ms)
+✔ reject weight (0.986277ms)
+✔ reject cost (1.166168ms)
+✔ all excluded (0.468356ms)
+✔ held out only (6.243447ms)
+✔ early verdict (1.151376ms)
+✔ publication (0.629358ms)
+✔ subtract clock (1.830059ms)
+✔ cloud preserves prior (0.565973ms)
+✔ revision replaces (0.134853ms)
+✔ early seal (0.446423ms)
+✔ immutable (0.261725ms)
+✔ extreme evidence (1.360401ms)
+✔ seed 17 independent subset oracle (63.144199ms)
+✔ Meridian revision 2 leaves the earlier cloudy observation intact (0.401976ms)
+✔ A missed revision must not alter the live campaign (0.88871ms)
+✔ central transit (6.983407ms)
+✔ outside disk (1.655774ms)
+✔ forecast range (1.007987ms)
+✔ initial distribution (1.368226ms)
+✔ plan budget (36.204517ms)
+✔ draft keeps previous state (9.431424ms)
+✔ duplicate site (0.467262ms)
+ℹ tests 30
 ℹ suites 0
-ℹ pass 28
+ℹ pass 30
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 5019.91954
+ℹ duration_ms 1885.112098

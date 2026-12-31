@@ -30,3 +30,7 @@ AI analyzed the paper and starter, wrote backend fixes and the UI, generated tes
 - AI suggestion evaluated, independent evidence and your final decision
 - Usability participant role, task, observed difficulty, change and retest result
 - Private repository, board, CI run, release tag, image digest, promotion and rollback evidence
+
+## Additional verification
+
+Codex added two regression tests for the Gul revision sequence. Version 7 must keep CLOUD after version 8 accepts HIT. A jump from revision 1 to 3 must fail without changing the live state. The local test suite passed 30 cases. Independent review remains pending.

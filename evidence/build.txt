@@ -1,22 +1,11 @@
 
-> umbra-observatory@1.0.0 check
-> prettier --check src web scripts tests && tsc --noEmit
-
-Checking formatting...
-All matched files use Prettier code style!
-npm notice
-npm notice New major version of npm available! 11.19.1 -> 12.2.3
-npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
-npm notice To update run: npm install -g npm@12.2.3
-npm notice
-
 > umbra-observatory@1.0.0 build
 > tsc && vite build web --outDir ../public --emptyOutDir
 
 vite v7.3.8 building client environment for production...
 transforming...
-../../Umbra/node_modules/react-router/dist/development/index.mjs (11:0): Module level directives cause errors when bundled, "use client" in "../../Umbra/node_modules/react-router/dist/development/index.mjs" was ignored.
-../../Umbra/node_modules/react-router/dist/development/dom-export.mjs (1:0): Module level directives cause errors when bundled, "use client" in "../../Umbra/node_modules/react-router/dist/development/dom-export.mjs" was ignored.
+../Umbra/node_modules/react-router/dist/development/index.mjs (11:0): Module level directives cause errors when bundled, "use client" in "../Umbra/node_modules/react-router/dist/development/index.mjs" was ignored.
+../Umbra/node_modules/react-router/dist/development/dom-export.mjs (1:0): Module level directives cause errors when bundled, "use client" in "../Umbra/node_modules/react-router/dist/development/dom-export.mjs" was ignored.
 ✓ 46 modules transformed.
 rendering chunks...
 computing gzip size...
@@ -26,7 +15,7 @@ computing gzip size...
 ../public/assets/barlow-condensed-900-KJdbY95P.woff2   21.93 kB
 ../public/assets/index-Bpt0DznQ.css                    66.43 kB │ gzip:  10.44 kB
 ../public/assets/index-D28e_l5q.js                    319.09 kB │ gzip: 103.12 kB
-✓ built in 4.95s
+✓ built in 4.14s
 npm notice
 npm notice New major version of npm available! 11.19.1 -> 12.2.3
 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3

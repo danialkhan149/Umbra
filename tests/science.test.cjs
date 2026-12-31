@@ -124,3 +124,29 @@ test("seed 17 independent subset oracle", () => {
     a.ok(Math.abs(answer.score - best.score) < 1e-12);
   }
 });
+test("Meridian revision 2 leaves the earlier cloudy observation intact", () => {
+  const gul = (s) => s.reports.find((r) => r.station === "Gul");
+  a.equal(gul(states[7]).kind, "CLOUD");
+  a.equal(gul(states[8]).kind, "HIT");
+  a.equal(gul(states[8]).revision, 2);
+  a.equal(states[8].reports.filter((r) => r.station === "Gul").length, 1);
+});
+test("A missed revision must not alter the live campaign", () => {
+  const before = structuredClone(states[7]);
+  a.throws(
+    () =>
+      decide(
+        states[7],
+        {
+          action: "report",
+          station: "Gul",
+          kind: "MISS",
+          revision: 3,
+          version: 7,
+        },
+        "observer",
+      ),
+    /Revision conflict/,
+  );
+  a.deepEqual(states[7], before);
+});
