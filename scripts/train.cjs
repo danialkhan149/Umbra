@@ -1,21 +1,39 @@
-const rows = require("../data/nights.json");
-const x = (s) => [1, s.cloud / 100, s.humidity / 100, s.wind / 25];
-const w = [0, 0, 0, 0];
-const predict = (s) =>
-  1 / (1 + Math.exp(-x(s).reduce((a, b, i) => a + b * w[i], 0)));
-const train = rows.filter((r) => r.night <= 90);
+const rows = require("../data/nights.json"),
+  { features, bin, predict, measure, mean } = require("../data/weather.cjs");
+const fit = rows.filter((r) => r.night <= 75);
+const m = {
+  features: ["1", "cloud/100", "humidity/100", "wind/25"],
+  split: ["1-75", "76-90", "91-120"],
+  seed: null,
+  command: "npm run train",
+  trainingRows: fit.length,
+  constant: mean(fit.map((r) => r.usable)),
+  w: [0, 0, 0, 0],
+  table: Array.from(
+    { length: 5 },
+    (_, i) => mean(fit.filter((r) => bin(r) === i).map((r) => r.usable)) ?? 0.5,
+  ),
+};
 for (let epoch = 0; epoch < 160; epoch++)
-  for (const s of train) {
-    let delta = s.usable - predict(s);
-    x(s).forEach((v, i) => (w[i] += 0.025 * v * delta));
+  for (const r of fit) {
+    const delta = r.usable - predict(r, m, "logit");
+    features(r).forEach((v, i) => (m.w[i] += 0.025 * v * delta));
   }
-const validation = rows.filter((s) => s.night > 90);
-const brier =
-  validation.reduce((a, s) => a + (s.usable - predict(s)) ** 2, 0) /
-  validation.length;
-const model = { version: "logit-1", w, brier, trainingRows: train.length };
-require("node:fs").writeFileSync(
-  "data/model.json",
-  JSON.stringify(model, null, 2),
+const dev = measure(
+  rows.filter((r) => r.night > 75 && r.night <= 90),
+  m,
 );
-console.log(model);
+m.development = Object.fromEntries(
+  Object.entries(dev).map(([k, v]) => [k, v.brier]),
+);
+m.selected = Object.keys(dev).sort((a, b) => dev[a].brier - dev[b].brier)[0];
+m.version =
+  m.selected +
+  "-2-" +
+  require("node:crypto")
+    .createHash("sha256")
+    .update(JSON.stringify(m))
+    .digest("hex")
+    .slice(0, 12);
+require("fs").writeFileSync("data/model.json", JSON.stringify(m, null, 2));
+console.log(m.development, m.version);

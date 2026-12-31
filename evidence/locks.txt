@@ -1,0 +1,3 @@
+Independent campaign proceeded
+Same campaign timed out after 373.497874 ms
+Acquired after release

@@ -5,6 +5,7 @@ x-api: &api
     DATABASE_URL: postgres://sky:${DB_PASSWORD:?}@db:5432/sky
     REDIS_URL: redis://cache:6379
     JWT_SECRET: ${JWT_SECRET:?}
+    RELEASE: ${RELEASE:-umbra-2}
     DIRECTOR_PASSWORD: ${DIRECTOR_PASSWORD:?}
     OBSERVER_PASSWORD: ${OBSERVER_PASSWORD:?}
     ANALYST_PASSWORD: ${ANALYST_PASSWORD:?}
@@ -28,6 +29,8 @@ services:
     volumes:
       - pg:/var/lib/postgresql/data
       - ./ops/schema.sql:/docker-entrypoint-initdb.d/01.sql:ro
+      - ./ops/002.sql:/docker-entrypoint-initdb.d/02.sql:ro
+      - ./ops/003.sql:/docker-entrypoint-initdb.d/03.sql:ro
     healthcheck:
       test: ["CMD-SHELL","pg_isready -U sky -d sky -h 127.0.0.1"]
       interval: 3s
@@ -45,7 +48,9 @@ services:
       west: {condition: service_healthy}
   prometheus:
     image: prom/prometheus:v3.5.0
-    volumes: ["./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    volumes:
+      - ./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./ops/alerts.yml:/etc/prometheus/alerts.yml:ro
     ports: ["127.0.0.1:9090:9090"]
   grafana:
     image: grafana/grafana:12.1.0

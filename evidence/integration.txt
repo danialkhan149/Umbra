@@ -1,0 +1,26 @@
+east 401 live Unauthorized
+east 403 first Forbidden
+east 400 first Unexpected or missing start
+east 400 first [ 'property bad should not exist' ]
+east 201 first 1
+west 409 other Campaign changed
+east 201 lock 2
+west 201 first 1
+west 409 first Key taken
+east 409 reading Revision conflict
+east 400 reading End must follow start
+east 400 reading Unexpected or missing start
+west 200 live 2
+east 200 live 2
+west 201 reading 3
+east 200 live 3
+east 200 ?at=0 0
+east 200 ?at=1 1
+east 200 live 3
+west 200 live 3
+west 200 ?at=0 0
+west 200 ?at=1 1
+west 200 live 3
+east 400 ?at=4 Unknown version
+west 200 /events undefined
+PASS

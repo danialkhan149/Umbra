@@ -15,7 +15,7 @@ import {
   Max,
   Length,
 } from "class-validator";
-import { sky, evaluate, infer, Report } from "./sky";
+import { Sky, sky, model, probability, evaluate, infer, Report } from "./sky";
 export class Command {
   @Matches(/^[A-Za-z0-9_-]{1,80}$/) key!: string;
   @IsInt() @Min(0) version!: number;
@@ -36,25 +36,69 @@ export class Login {
   @IsString() @Length(8, 120) password!: string;
 }
 export type State = {
+  world: Sky;
+  model: typeof model;
+  catalogue: string;
+  release: string;
   phase: string;
   version: number;
   sites: string[];
   reports: Report[];
 };
 export const opening = (): State => ({
+  world: {
+    ...sky,
+    forecasts: Object.fromEntries(
+      sky.stations.map((s) => [s.id, probability(s)]),
+    ),
+  },
+  model,
+  catalogue: require("crypto")
+    .createHash("sha256")
+    .update(JSON.stringify(sky))
+    .digest("hex"),
+  release: process.env.RELEASE || "umbra-2",
   phase: "Draft",
   version: 0,
   sites: [],
   reports: [],
 });
+export function validatePayload(c: Command) {
+  const required =
+    c.action === "plan"
+      ? ["sites"]
+      : c.action === "report"
+        ? [
+            "station",
+            "kind",
+            "revision",
+            ...(c.kind === "HIT" ? ["start", "end"] : []),
+          ]
+        : [];
+  for (const field of [
+    "sites",
+    "station",
+    "kind",
+    "revision",
+    "start",
+    "end",
+  ]) {
+    const value = c[field as keyof Command];
+    if (value === null || required.includes(field) !== (value !== undefined))
+      throw new BadRequestException("Unexpected or missing " + field);
+  }
+  if (c.kind === "HIT" && c.end! <= c.start!)
+    throw new BadRequestException("End must follow start");
+}
 export function decide(before: State, c: Command, actor: string): State {
   if (actor !== (c.action === "report" ? "observer" : "director"))
     throw new ForbiddenException();
+  validatePayload(c);
   if (c.version !== before.version)
     throw new ConflictException("Campaign changed");
   const state = structuredClone(before);
   if (c.action === "plan" && state.phase === "Draft") {
-    state.sites = evaluate(sky, c.sites ?? []).sites;
+    state.sites = evaluate(state.world, c.sites ?? []).sites;
   } else if (
     c.action === "lock" &&
     state.sites.length &&
@@ -75,7 +119,7 @@ export function decide(before: State, c: Command, actor: string): State {
     )
       throw new BadRequestException("Invalid contacts");
     const prior = state.reports.find((r) => r.station === c.station);
-    if (prior && prior.revision > c.revision)
+    if ((prior?.revision ?? 0) + 1 !== c.revision)
       throw new ConflictException("Revision conflict");
     state.reports = state.reports.filter((r) => r.station !== c.station);
     state.reports.push({
@@ -88,7 +132,7 @@ export function decide(before: State, c: Command, actor: string): State {
   } else if (
     c.action === "seal" &&
     state.phase === "Live" &&
-    state.reports.length
+    state.reports.length === state.sites.length
   ) {
     state.phase = "Sealed";
   } else throw new ConflictException("Action unavailable");
@@ -96,9 +140,14 @@ export function decide(before: State, c: Command, actor: string): State {
   return state;
 }
 export function view(s: State) {
+  const ranking = infer(s.world, s.reports);
+  const clear = s.reports.filter((r) => r.kind !== "CLOUD").length;
   return {
+    clear,
+    verdict: clear >= 2 && ranking[0].p >= 0.8 ? ranking[0].id : "Inconclusive",
+    pending: s.sites.filter((id) => !s.reports.some((r) => r.station === id)),
     ...s,
-    plan: s.sites.length ? evaluate(sky, s.sites) : null,
-    posterior: infer(sky, s.reports),
+    plan: s.sites.length ? evaluate(s.world, s.sites) : null,
+    posterior: ranking,
   };
 }

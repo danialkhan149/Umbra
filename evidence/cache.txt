@@ -1,0 +1,15 @@
+cache-1798705416579 cold 1 13.502548000000047
+[
+  'umbra_cache_reads_total{result="miss"} 29',
+  'umbra_cache_reads_total{result="hit"} 1928'
+]
+cache-1798705416579 warm 1 62.64470499999993
+[
+  'umbra_cache_reads_total{result="miss"} 29',
+  'umbra_cache_reads_total{result="hit"} 1929'
+]
+cache-1798705416579 after lock 2 14.731753000000026
+[
+  'umbra_cache_reads_total{result="miss"} 30',
+  'umbra_cache_reads_total{result="hit"} 1929'
+]

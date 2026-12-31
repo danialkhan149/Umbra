@@ -26,7 +26,21 @@ import { hostname } from "node:os";
 import { collectDefaultMetrics, register, Histogram } from "prom-client";
 import { init, db, Ledger } from "./store";
 import { Command, Login } from "./night";
-import { sky, chord, probability, model, search, evaluate } from "./sky";
+import {
+  sky,
+  calibration,
+  prediction,
+  probability,
+  model,
+  search,
+  evaluate,
+} from "./sky";
+function cut(at?: string) {
+  if (at === undefined) return undefined;
+  if (!/^\d+$/.test(at)) throw new BadRequestException("Invalid version");
+  return Number(at);
+}
+const instance = process.env.INSTANCE || hostname();
 const secret = process.env.JWT_SECRET || randomBytes(48).toString("hex");
 if (
   process.env.DATABASE_URL &&
@@ -54,6 +68,8 @@ class Session {
   canActivate(context: ExecutionContext) {
     const req = context.switchToHttp().getRequest();
     try {
+      if (!req.headers.authorization?.startsWith("Bearer "))
+        throw new UnauthorizedException();
       const payload = jwt.verify(
         (req.headers.authorization || "").replace(/^Bearer /, ""),
         secret,
@@ -72,7 +88,11 @@ class Session {
 class Public {
   @Get("health") async health() {
     await db.query("SELECT 1");
-    return { ok: true, node: hostname() };
+    return {
+      release: process.env.RELEASE || "umbra-2",
+      ok: true,
+      node: instance,
+    };
   }
   @Get("metrics")
   @Header("Content-Type", "text/plain; version=0.0.4")
@@ -96,6 +116,24 @@ class Public {
 @UseGuards(Session)
 class ConsoleApi {
   constructor(private readonly ledger: Ledger) {}
+  @Get("calibration") weather(
+    @Query("station") s?: string,
+    @Query("zone") z?: string,
+  ) {
+    return calibration(s, z);
+  }
+  @Get("night/:id/export") async publication(
+    @Param("id") id: string,
+    @Query("at") at?: string,
+  ) {
+    const state = await this.ledger.read(id, cut(at));
+    return {
+      campaign: id,
+      state,
+      review: review(state),
+      events: (await this.ledger.events(id)).slice(0, state.version),
+    };
+  }
   @Get("sky") catalogue() {
     return {
       ...sky,
@@ -103,34 +141,33 @@ class ConsoleApi {
       stations: sky.stations.map((s) => ({
         ...s,
         p: probability(s),
-        predictions: sky.hypotheses.map((h) => chord(s, h, sky.speed)),
+        predictions: sky.hypotheses.map((h) => prediction(s, h, sky.speed)),
       })),
     };
   }
   @Get("search") solve(@Query("exclude") exclude = "") {
-    return search(sky, exclude.split(","));
+    return { model: model.version, ...search(sky, exclude.split(",")) };
   }
   @Get("compare") plans(
     @Query("exclude") exclude = "",
     @Query("extra") extra = "0",
+    @Query("sites") sites?: string,
   ) {
-    return comparePlans(exclude.split(","), Number(extra));
+    return comparePlans(exclude.split(","), Number(extra), sites?.split(","));
   }
   @Get("night/:id/review") async review(
     @Param("id") id: string,
+    @Query("cloud") cloud: string,
     @Query("omit") omit?: string,
     @Query("at") at?: string,
   ) {
-    return review(
-      await this.ledger.read(id, at === undefined ? undefined : Number(at)),
-      omit,
-    );
+    return review(await this.ledger.read(id, cut(at)), omit, cloud === "1");
   }
   @Get("score") score(@Query("sites") sites = "") {
     return evaluate(sky, sites.split(","));
   }
   @Get("night/:id") state(@Param("id") id: string, @Query("at") at?: string) {
-    return this.ledger.read(id, at === undefined ? undefined : Number(at));
+    return this.ledger.read(id, cut(at));
   }
   @Get("night/:id/events") events(@Param("id") id: string) {
     return this.ledger.events(id);
@@ -140,7 +177,12 @@ class ConsoleApi {
     @Body() c: Command,
     @Req() req: Request & { actor: string },
   ) {
-    return this.ledger.apply(id, c, req.actor);
+    return this.ledger.apply(
+      id,
+      c,
+      req.actor,
+      String(req.res!.getHeader("X-Request-Id")),
+    );
   }
 }
 @Module({ controllers: [Public, ConsoleApi], providers: [Session, Ledger] })
@@ -159,7 +201,7 @@ async function main() {
     const request = randomUUID(),
       stop = latency.startTimer();
     res.setHeader("X-Request-Id", request);
-    res.setHeader("X-Node", hostname());
+    res.setHeader("X-Node", instance);
     res.on("finish", () => {
       const seconds = stop({
         method: req.method,
@@ -168,7 +210,7 @@ async function main() {
       console.log(
         JSON.stringify({
           request,
-          node: hostname(),
+          node: instance,
           method: req.method,
           path: req.path,
           status: res.statusCode,

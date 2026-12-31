@@ -1,0 +1,16 @@
+BEGIN
+CREATE TABLE
+INSERT 0 100000
+ANALYZE
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using bench_campaign_version_key on bench  (cost=0.42..8.44 rows=1 width=3) (actual time=0.023..0.024 rows=1 loops=1)
+   Index Cond: (((campaign)::text = 'campaign-501'::text) AND (version = 25))
+   Buffers: local hit=2 read=2
+ Planning:
+   Buffers: shared hit=26, local read=3
+ Planning Time: 0.915 ms
+ Execution Time: 0.040 ms
+(7 rows)
+
+ROLLBACK

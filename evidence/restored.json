@@ -1,0 +1,520 @@
+{
+  "campaign": "meridian",
+  "version": 9,
+  "phase": "Sealed",
+  "ranking": [
+    {
+      "id": "H4",
+      "centre": 0,
+      "radius": 10,
+      "weight": 22,
+      "prior": 0.22,
+      "log": 2.9850289167707187,
+      "factors": [
+        {
+          "station": "Bannu",
+          "clock": -80,
+          "corrected": null,
+          "prediction": null,
+          "logLikelihood": -0.020202707317519466,
+          "likelihood": 0.98
+        },
+        {
+          "station": "Dadu",
+          "clock": 0,
+          "corrected": {
+            "start": -1490,
+            "end": 10
+          },
+          "prediction": {
+            "start": -1500,
+            "end": 0,
+            "durationMs": 1500
+          },
+          "logLikelihood": -0.022702707317519465,
+          "likelihood": 0.9775530599495109
+        },
+        {
+          "station": "Jhelum",
+          "clock": 100,
+          "corrected": {
+            "start": -240,
+            "end": 1240
+          },
+          "prediction": {
+            "start": -250,
+            "end": 1250,
+            "durationMs": 1500
+          },
+          "logLikelihood": -0.022702707317519465,
+          "likelihood": 0.9775530599495109
+        },
+        {
+          "station": "Kaghan",
+          "clock": -10,
+          "corrected": null,
+          "prediction": null,
+          "logLikelihood": -0.020202707317519466,
+          "likelihood": 0.98
+        },
+        {
+          "station": "Gul",
+          "clock": 50,
+          "corrected": {
+            "start": -1375,
+            "end": 1125
+          },
+          "prediction": {
+            "start": -1375,
+            "end": 1125,
+            "durationMs": 2500
+          },
+          "logLikelihood": -0.020202707317519466,
+          "likelihood": 0.98
+        }
+      ],
+      "p": 0.9982154691919074
+    },
+    {
+      "id": "H5",
+      "centre": 2,
+      "radius": 8,
+      "weight": 14,
+      "prior": 0.14,
+      "log": -3.4979015050829654,
+      "factors": [
+        {
+          "station": "Bannu",
+          "clock": -80,
+          "corrected": null,
+          "prediction": null,
+          "logLikelihood": -0.020202707317519466,
+          "likelihood": 0.98
+        },
+        {
+          "station": "Dadu",
+          "clock": 0,
+          "corrected": {
+            "start": -1490,
+            "end": 10
+          },
+          "prediction": null,
+          "logLikelihood": -3.912023005428146,
+          "likelihood": 0.020000000000000004
+        },
+        {
+          "station": "Jhelum",
+          "clock": 100,
+          "corrected": {
+            "start": -240,
+            "end": 1240
+          },
+          "prediction": {
+            "start": -161,
+            "end": 1161,
+            "durationMs": 1322.8756555322955
+          },
+          "logLikelihood": -0.17622770731751947,
+          "likelihood": 0.8384270456254468
+        },
+        {
+          "station": "Kaghan",
+          "clock": -10,
+          "corrected": null,
+          "prediction": null,
+          "logLikelihood": -0.020202707317519466,
+          "likelihood": 0.98
+        },
+        {
+          "station": "Gul",
+          "clock": 50,
+          "corrected": {
+            "start": -1375,
+            "end": 1125
+          },
+          "prediction": {
+            "start": -1093,
+            "end": 843,
+            "durationMs": 1936.4916731037085
+          },
+          "logLikelihood": -2.0083027073175193,
+          "likelihood": 0.13421628577254416
+        }
+      ],
+      "p": 0.0015265934230644128
+    },
+    {
+      "id": "H1",
+      "centre": -7,
+      "radius": 6,
+      "weight": 12,
+      "prior": 0.12,
+      "log": -5.40474748302085,
+      "factors": [
+        {
+          "station": "Bannu",
+          "clock": -80,
+          "corrected": null,
+          "prediction": null,
+          "logLikelihood": -0.020202707317519466,
+          "likelihood": 0.98
+        },
+        {
+          "station": "Dadu",
+          "clock": 0,
+          "corrected": {
+            "start": -1490,
+            "end": 10
+          },
+          "prediction": {
+            "start": -1490,
+            "end": -10,
+            "durationMs": 1479.019945774904
+          },
+          "logLikelihood": -0.025202707317519467,
+          "likelihood": 0.9751122296088286
+        },
+        {
+          "station": "Jhelum",
+          "clock": 100,
+          "corrected": {
+            "start": -240,
+            "end": 1240
+          },
+          "prediction": null,
+          "logLikelihood": -3.912023005428146,
+          "likelihood": 0.020000000000000004
+        },
+        {
+          "station": "Kaghan",
+          "clock": -10,
+          "corrected": null,
+          "prediction": null,
+          "logLikelihood": -0.020202707317519466,
+          "likelihood": 0.98
+        },
+        {
+          "station": "Gul",
+          "clock": 50,
+          "corrected": {
+            "start": -1375,
+            "end": 1125
+          },
+          "prediction": null,
+          "logLikelihood": -3.912023005428146,
+          "likelihood": 0.020000000000000004
+        }
+      ],
+      "p": 0.00022677266347928698
+    },
+    {
+      "id": "H3",
+      "centre": -2,
+      "radius": 7,
+      "weight": 18,
+      "prior": 0.18,
+      "log": -7.5630120768020594,
+      "factors": [
+        {
+          "station": "Bannu",
+          "clock": -80,
+          "corrected": null,
+          "prediction": null,
+          "logLikelihood": -0.020202707317519466,
+          "likelihood": 0.98
+        },
+        {
+          "station": "Dadu",
+          "clock": 0,
+          "corrected": {
+            "start": -1490,
+            "end": 10
+          },
+          "prediction": {
+            "start": -1201,
+            "end": -299,
+            "durationMs": 901.3878188659972
+          },
+          "logLikelihood": -2.2577277073175197,
+          "likelihood": 0.10458786919901347
+        },
+        {
+          "station": "Jhelum",
+          "clock": 100,
+          "corrected": {
+            "start": -240,
+            "end": 1240
+          },
+          "prediction": null,
+          "logLikelihood": -3.912023005428146,
+          "likelihood": 0.020000000000000004
+        },
+        {
+          "station": "Kaghan",
+          "clock": -10,
+          "corrected": null,
+          "prediction": null,
+          "logLikelihood": -0.020202707317519466,
+          "likelihood": 0.98
+        },
+        {
+          "station": "Gul",
+          "clock": 50,
+          "corrected": {
+            "start": -1375,
+            "end": 1125
+          },
+          "prediction": {
+            "start": -964,
+            "end": 714,
+            "durationMs": 1677.0509831248423
+          },
+          "logLikelihood": -4.243227707317519,
+          "likelihood": 0.014361163322638199
+        }
+      ],
+      "p": 0.00002619800962608998
+    },
+    {
+      "id": "H7",
+      "centre": 8,
+      "radius": 6,
+      "weight": 7,
+      "prior": 0.07,
+      "log": -9.833064281864164,
+      "factors": [
+        {
+          "station": "Bannu",
+          "clock": -80,
+          "corrected": null,
+          "prediction": null,
+          "logLikelihood": -0.020202707317519466,
+          "likelihood": 0.98
+        },
+        {
+          "station": "Dadu",
+          "clock": 0,
+          "corrected": {
+            "start": -1490,
+            "end": 10
+          },
+          "prediction": null,
+          "logLikelihood": -3.912023005428146,
+          "likelihood": 0.020000000000000004
+        },
+        {
+          "station": "Jhelum",
+          "clock": 100,
+          "corrected": {
+            "start": -240,
+            "end": 1240
+          },
+          "prediction": {
+            "start": -250,
+            "end": 1250,
+            "durationMs": 1500
+          },
+          "logLikelihood": -0.022702707317519465,
+          "likelihood": 0.9775530599495109
+        },
+        {
+          "station": "Kaghan",
+          "clock": -10,
+          "corrected": null,
+          "prediction": {
+            "start": -900,
+            "end": 400,
+            "durationMs": 1299.038105676658
+          },
+          "logLikelihood": -3.912023005428146,
+          "likelihood": 0.020000000000000004
+        },
+        {
+          "station": "Gul",
+          "clock": 50,
+          "corrected": {
+            "start": -1375,
+            "end": 1125
+          },
+          "prediction": null,
+          "logLikelihood": -3.912023005428146,
+          "likelihood": 0.020000000000000004
+        }
+      ],
+      "p": 0.0000027064321951604903
+    },
+    {
+      "id": "H2",
+      "centre": -5,
+      "radius": 9,
+      "weight": 16,
+      "prior": 0.16,
+      "log": -10.01321541056907,
+      "factors": [
+        {
+          "station": "Bannu",
+          "clock": -80,
+          "corrected": null,
+          "prediction": {
+            "start": 235,
+            "end": 1265,
+            "durationMs": 1030.7764064044152
+          },
+          "logLikelihood": -3.912023005428146,
+          "likelihood": 0.020000000000000004
+        },
+        {
+          "station": "Dadu",
+          "clock": 0,
+          "corrected": {
+            "start": -1490,
+            "end": 10
+          },
+          "prediction": {
+            "start": -1811,
+            "end": 311,
+            "durationMs": 2121.3203435596424
+          },
+          "logLikelihood": -2.4407277073175195,
+          "likelihood": 0.08709744694533457
+        },
+        {
+          "station": "Jhelum",
+          "clock": 100,
+          "corrected": {
+            "start": -240,
+            "end": 1240
+          },
+          "prediction": null,
+          "logLikelihood": -3.912023005428146,
+          "likelihood": 0.020000000000000004
+        },
+        {
+          "station": "Kaghan",
+          "clock": -10,
+          "corrected": null,
+          "prediction": null,
+          "logLikelihood": -0.020202707317519466,
+          "likelihood": 0.98
+        },
+        {
+          "station": "Gul",
+          "clock": 50,
+          "corrected": {
+            "start": -1375,
+            "end": 1125
+          },
+          "prediction": {
+            "start": -1060,
+            "end": 810,
+            "durationMs": 1870.8286933869706
+          },
+          "logLikelihood": -2.5008277073175194,
+          "likelihood": 0.08201708438031474
+        }
+      ],
+      "p": 0.000002260260575755072
+    },
+    {
+      "id": "H6",
+      "centre": 6,
+      "radius": 7,
+      "weight": 11,
+      "prior": 0.11,
+      "log": -21.69180886001048,
+      "factors": [
+        {
+          "station": "Bannu",
+          "clock": -80,
+          "corrected": null,
+          "prediction": null,
+          "logLikelihood": -0.020202707317519466,
+          "likelihood": 0.98
+        },
+        {
+          "station": "Dadu",
+          "clock": 0,
+          "corrected": {
+            "start": -1490,
+            "end": 10
+          },
+          "prediction": null,
+          "logLikelihood": -3.912023005428146,
+          "likelihood": 0.020000000000000004
+        },
+        {
+          "station": "Jhelum",
+          "clock": 100,
+          "corrected": {
+            "start": -240,
+            "end": 1240
+          },
+          "prediction": {
+            "start": -339,
+            "end": 1339,
+            "durationMs": 1677.0509831248423
+          },
+          "logLikelihood": -0.26522770731751943,
+          "likelihood": 0.7670312714555452
+        },
+        {
+          "station": "Kaghan",
+          "clock": -10,
+          "corrected": null,
+          "prediction": {
+            "start": -862,
+            "end": 362,
+            "durationMs": 1224.744871391589
+          },
+          "logLikelihood": -3.912023005428146,
+          "likelihood": 0.020000000000000004
+        },
+        {
+          "station": "Gul",
+          "clock": 50,
+          "corrected": {
+            "start": -1375,
+            "end": 1125
+          },
+          "prediction": {
+            "start": -576,
+            "end": 326,
+            "durationMs": 901.3878188659972
+          },
+          "logLikelihood": -15.98022770731752,
+          "likelihood": 1.1478239628118238e-7
+        }
+      ],
+      "p": 1.9151809732560673e-11
+    }
+  ],
+  "clear": 5,
+  "effects": [
+    {
+      "station": "Bannu",
+      "delta": 0.00010828715106936393,
+      "description": "Bannu increases H4 probability"
+    },
+    {
+      "station": "Dadu",
+      "delta": 0.06831221082268213,
+      "description": "Dadu increases H4 probability"
+    },
+    {
+      "station": "Jhelum",
+      "delta": 0.0122975283098814,
+      "description": "Jhelum increases H4 probability"
+    },
+    {
+      "station": "Kaghan",
+      "delta": 0.00012966099263989062,
+      "description": "Kaghan increases H4 probability"
+    },
+    {
+      "station": "Gul",
+      "delta": 0.02204663341321167,
+      "description": "Gul increases H4 probability"
+    }
+  ],
+  "verdict": "H4"
+}

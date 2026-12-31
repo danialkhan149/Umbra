@@ -1,0 +1,13 @@
+ count 
+-------
+   420
+(1 row)
+
+BEGIN
+DO
+COMMIT
+ count 
+-------
+   420
+(1 row)
+

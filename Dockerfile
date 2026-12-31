@@ -9,7 +9,7 @@ WORKDIR /opt/umbra
 COPY --from=build /opt/umbra/node_modules node_modules
 COPY --from=build /opt/umbra/dist dist
 COPY --from=build /opt/umbra/public public
-COPY data data
+COPY --chown=node:node data data
 ENV HOST=0.0.0.0
 USER node
 EXPOSE 3000

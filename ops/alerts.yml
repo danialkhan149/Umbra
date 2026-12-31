@@ -1,0 +1,14 @@
+groups:
+  - name: umbra
+    interval: 5s
+    rules:
+      - alert: ReplicaLost
+        expr: sum(up{job="umbra"}) < 2
+        for: 10s
+        annotations:
+          summary: Check replicas and database health, restore the missing API and confirm both targets are up.
+      - alert: SlowConsole
+        expr: histogram_quantile(0.95, sum by (le) (rate(umbra_http_seconds_bucket[2m]))) > 0.5
+        for: 1m
+        annotations:
+          summary: Inspect lock waits and cache misses. Restore cache or capacity and confirm p95 recovers.
