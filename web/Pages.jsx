@@ -127,7 +127,11 @@ export function Planning({ n, url, at, write, blocked, scope }) {
                   ? "Saved"
                   : "Locked"}
           </small>
-          <h2>Station network</h2>
+          <h2 className="score">{(plan ?? rec)?.score.toFixed(5) ?? "—"}</h2>
+          <small>
+            {plan ? "Selection" : "Optimal"} score · {rec?.examined ?? "…"}{" "}
+            feasible plans
+          </small>
           <div className="line">
             <b>
               {sites.length} / {w.limit} sites
@@ -344,6 +348,7 @@ export function Observe({ n, at, scope, blocked, write }) {
   const [draft, save] = useDraft(scope + "report", null);
   const d = draft ?? { station: n.sites[0], kind: "MISS", start: "", end: "" };
   const update = (k, v) => save({ ...d, [k]: v });
+  const offset = n.world.stations.find((s) => s.id === d.station)?.clock ?? 0;
   const last = n.reports.find((r) => r.station === d.station),
     revision = (last?.revision ?? 0) + 1;
   return (
@@ -379,7 +384,11 @@ export function Observe({ n, at, scope, blocked, write }) {
         )}
       </section>
       <aside>
-        <h2>Field report</h2>
+        <h2>
+          Report your
+          <br />
+          observation.
+        </h2>
         {role === "observer" && !at && n.phase === "Live" ? (
           <form
             onSubmit={async (e) => {
@@ -408,16 +417,22 @@ export function Observe({ n, at, scope, blocked, write }) {
                 {opts(n.sites)}
               </select>
             </label>
-            <label>
-              Observation
-              <select
-                aria-label="Observation"
-                value={d.kind}
-                onChange={(e) => update("kind", e.target.value)}
-              >
-                {opts(["MISS", "HIT", "CLOUD"])}
-              </select>
-            </label>
+            <small>Evidence type</small>
+            <div className="choices">
+              {["HIT", "MISS", "CLOUD"].map((kind, i) => (
+                <button
+                  key={kind}
+                  type="button"
+                  aria-pressed={kind === d.kind}
+                  onClick={() => update("kind", kind)}
+                >
+                  {kind}
+                  <small>
+                    {["Star vanished", "Clear view", "No reading"][i]}
+                  </small>
+                </button>
+              ))}
+            </div>
             {d.kind === "HIT" &&
               ["start", "end"].map((k) => (
                 <label key={k}>
@@ -432,6 +447,18 @@ export function Observe({ n, at, scope, blocked, write }) {
                   />
                 </label>
               ))}
+            {d.kind === "HIT" && (
+              <p>
+                Clock offset {offset} ms{" "}
+                {d.start !== "" && d.end !== "" && (
+                  <>
+                    {" "}
+                    · Network {Number(d.start) - offset} …{" "}
+                    {Number(d.end) - offset} ms
+                  </>
+                )}
+              </p>
+            )}
             <p>
               {draft ? "Private draft · " : ""}Last accepted{" "}
               {last?.kind ?? "none"} · next revision {revision}
@@ -481,17 +508,68 @@ export function Review({ n, url, at }) {
   const top = n.posterior[0];
   return (
     <>
+      <div className="analysis-grid">
+        <section className="result">
+          <small>Leading candidate / {top.id}</small>
+          <div className="prob">
+            {(100 * top.p).toFixed(2)}
+            <span>%</span>
+          </div>
+          <h2>
+            {n.verdict === "Inconclusive"
+              ? "Inconclusive"
+              : n.verdict + " supported"}{" "}
+            · {pct(top.p)}
+          </h2>
+          {n.posterior.map((b) => (
+            <div className="bar" key={b.id}>
+              {b.id}
+              <div>
+                <i style={{ width: b.p * 100 + "%" }} />
+              </div>
+              {pct(b.p)}
+            </div>
+          ))}
+        </section>
+        <section className="readings">
+          <small>Effective field reports　 /　 {n.clear} clear</small>
+          {!n.sites.length && <p>No stations deployed.</p>}
+          {n.sites.map((id, i) => {
+            const r = n.reports.find((r) => r.station === id);
+            return (
+              <div className="reading" key={id}>
+                <small>0{i + 1}</small>
+                <b>{id}</b>
+                <b>{r?.kind ?? "Pending"}</b>
+                <span>
+                  {r && "r" + r.revision + " · "}
+                  {r?.kind === "HIT"
+                    ? r.start + " … " + r.end + " ms local"
+                    : r?.kind === "MISS"
+                      ? "Clear view"
+                      : r
+                        ? "No optical evidence"
+                        : "Awaiting report"}
+                </span>
+              </div>
+            );
+          })}
+          {n.phase === "Sealed" && (
+            <a
+              className="open-pub"
+              href={location.hash.replace("/review", "/publication")}
+            >
+              View publication →
+            </a>
+          )}
+        </section>
+      </div>
       <section>
         <small>
           03 / {n.phase === "Sealed" ? "Publication" : "Provisional"} ·{" "}
           {n.release}
         </small>
-        <h2>
-          {n.verdict === "Inconclusive"
-            ? "Inconclusive"
-            : n.verdict + " supported"}{" "}
-          · {pct(top.p)}
-        </h2>
+        <h2>Compare the evidence</h2>
         <p>
           {top.id} leads among the simulated disks. Centre {top.centre} km ·
           radius {top.radius} km. The radius is a model parameter, not a direct
@@ -579,6 +657,90 @@ export function Review({ n, url, at }) {
             {e.description} by {fmt(Math.abs(e.delta))}
           </p>
         ))}
+      </section>
+    </>
+  );
+}
+export function Publication({ n, url }) {
+  const top = n.posterior[0];
+  if (n.phase !== "Sealed")
+    return (
+      <section>
+        Publication is available once the director seals the campaign.
+      </section>
+    );
+  return (
+    <>
+      <section className="publication-layout">
+        <div>
+          <small>
+            Release / {n.release}　·　v{n.version}
+          </small>
+          <div className="headline">
+            The shadow
+            <br />
+            <em>we saw.</em>
+          </div>
+          <p>
+            {n.verdict === "Inconclusive"
+              ? "The evidence remains inconclusive."
+              : "The observations support " +
+                top.id +
+                " within the simulated family of shadow paths."}{" "}
+            {top.id} leads with {(100 * top.p).toFixed(3)}% probability.
+          </p>
+          <p>
+            Centre {top.centre} km · radius {top.radius} km. This radius is
+            conditional on the candidate family and cannot be read as a direct
+            measurement.
+          </p>
+          <small>
+            {url.split("/").pop()} / {n.model.version}
+          </small>
+          <div>
+            <button className="primary" onClick={() => window.print()}>
+              Print publication
+            </button>
+          </div>
+        </div>
+        <div className="print-art">
+          <div className="ring" />
+          <svg viewBox="0 0 400 400" aria-hidden="true">
+            <path
+              fill="#ffe889"
+              d="M200 135Q202 198 260 200Q202 202 200 265Q198 202 140 200Q198 198 200 135"
+            />
+          </svg>
+          <b>
+            One event.
+            <br />
+            {n.sites.length} stations.
+            <br />
+            {n.clear} clear readings.
+          </b>
+        </div>
+      </section>
+      <section>
+        <h2>Supporting measurements</h2>
+        <Track n={n} top={top} />
+        {top.factors.map((f) => (
+          <div key={f.station} className="entry">
+            {f.station} · {n.reports.find((r) => r.station === f.station).kind}{" "}
+            {f.corrected &&
+              f.corrected.start + " … " + f.corrected.end + " ms network"}{" "}
+            · Predicted{" "}
+            {contact(
+              n.world.stations.find((s) => s.id === f.station),
+              top,
+              n.world.speed,
+            )}
+          </div>
+        ))}
+        <p>
+          {n.posterior
+            .map((h) => h.id + " " + (100 * h.p).toPrecision(5) + "%")
+            .join("　/　")}
+        </p>
       </section>
     </>
   );

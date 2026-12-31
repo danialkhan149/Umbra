@@ -10,83 +10,6 @@ const stars = Array.from({ length: 490 }, (_, i) => (
     opacity={0.24 + (i % 7) * 0.095}
   />
 ));
-export function Cover() {
-  return (
-    <svg
-      className="cover"
-      viewBox="0 0 800 800"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="sky" x2="0" y2="1">
-          <stop stopColor="#091826" />
-          <stop offset=".48" stopColor="#284658" />
-          <stop offset=".78" stopColor="#ffa56e" />
-        </linearGradient>
-        <radialGradient id="glow">
-          <stop stopColor="#ffe9ab" />
-          <stop offset=".48" stopColor="#ff9754" />
-          <stop offset=".52" stopColor="#ffc273" stopOpacity=".5" />
-          <stop offset="1" stopColor="#ffab70" stopOpacity="0" />
-        </radialGradient>
-        <filter id="texture">
-          <feTurbulence
-            baseFrequency=".61"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-        </filter>
-      </defs>
-      <rect width="800" height="800" fill="url(#sky)" />
-      {stars}
-      <g fill="none" stroke="#fff" opacity=".35" strokeWidth=".7">
-        <circle cx="405" cy="318" r="211" />
-        <circle cx="405" cy="318" r="226" strokeDasharray="1 6" />
-        <path d="M-10 474 Q410 358 840 60 M405 80V552" />
-      </g>
-      <circle cx="405" cy="318" r="256" fill="url(#glow)" />
-      <circle cx="405" cy="318" r="124" fill="#ffdb90" />
-      <circle cx="401" cy="312" r="122" fill="#11202c" />
-      {[0, 1, 2, 3].map((j) => (
-        <path
-          key={j}
-          fill={["#b5755b", "#755361", "#344152", "#102231"][j]}
-          d={
-            "M0 800 " +
-            Array.from(
-              { length: 201 },
-              (_, i) =>
-                "L" +
-                i * 4 +
-                " " +
-                (532 +
-                  51 * j +
-                  Math.sin(i * 0.044 + j * 5) * 50 +
-                  10 * Math.sin(i * 0.22 + j) +
-                  4 * Math.cos(i * 2.73) +
-                  8 * Math.sin(i * 0.34)),
-            ).join(" ") +
-            " V800Z"
-          }
-        />
-      ))}
-      <g fill="#091824">
-        <path d="M0 740L140 673 220 653 275 624 474 625 550 653 800 713V800H0Z" />
-        <path d="M333 636V570a65 65 0 0 1 130 0V636Z" />
-        <path d="M386 520l66-58 13 14-62 60z" />
-        <rect x="326" y="569" width="144" height="5" />
-      </g>
-      <path
-        d="M331 576H466 M413 509Q454 530 454 567"
-        stroke="#e6ad80"
-        fill="none"
-      />
-      <path d="M345 600h13m6 0h13m6 0h13" stroke="#ffbe76" strokeWidth="7" />
-      <rect width="800" height="800" filter="url(#texture)" opacity=".12" />
-    </svg>
-  );
-}
 export function contact(s, h, v) {
   const d = Math.abs(s.y - h.centre);
   if (d >= h.radius) return "MISS";
@@ -167,9 +90,9 @@ export function MapView({ n, h, setH, active, setActive, sites }) {
             />
           </pattern>
           <radialGradient id="disk">
-            <stop stopColor="#f99863" stopOpacity=".09" />
-            <stop offset=".85" stopColor="#ff9965" stopOpacity=".25" />
-            <stop offset="1" stopColor="#ff9260" stopOpacity=".58" />
+            <stop stopColor="#d9ff69" stopOpacity=".09" />
+            <stop offset=".85" stopColor="#d9ff69" stopOpacity=".25" />
+            <stop offset="1" stopColor="#d9ff69" stopOpacity=".58" />
           </radialGradient>
         </defs>
         {stars}
@@ -193,7 +116,7 @@ export function MapView({ n, h, setH, active, setActive, sites }) {
         </g>
         <path
           d={"M0 " + y(h.centre) + "H720"}
-          stroke="#ffb578"
+          stroke="#ffe889"
           strokeDasharray="6 7"
         />
         <circle
@@ -201,7 +124,7 @@ export function MapView({ n, h, setH, active, setActive, sites }) {
           cy={y(h.centre)}
           r={h.radius * unit}
           fill="url(#disk)"
-          stroke="#ffab6d"
+          stroke="#d9ff69"
           strokeWidth="2"
         />
         {stations.map((s) => (
@@ -219,11 +142,11 @@ export function MapView({ n, h, setH, active, setActive, sites }) {
             <circle
               r="14"
               fill="transparent"
-              stroke={active === s.id ? "#ffaf73" : "none"}
+              stroke={active === s.id ? "#f3a9c1" : "none"}
             />
             <circle
               r="6"
-              fill={sites.includes(s.id) ? "#ff9563" : "#152735"}
+              fill={sites.includes(s.id) ? "#d9ff69" : "#15221b"}
               stroke="#fdf8eb"
               strokeWidth="2"
             />
@@ -233,7 +156,7 @@ export function MapView({ n, h, setH, active, setActive, sites }) {
               y="5"
               fontSize="16"
               fill="white"
-              stroke="#132432"
+              stroke="#12201a"
               strokeWidth="4"
               paintOrder="stroke"
             >

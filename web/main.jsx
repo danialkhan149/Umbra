@@ -14,12 +14,13 @@ import {
 import "bootstrap/dist/css/bootstrap-grid.min.css";
 import "./style.css";
 import { store, Session, receive, clear, request, useDraft } from "./state";
-import { Cover } from "./Art";
-import { Planning, Observe, Review } from "./Pages";
+import "./edition.css";
+import { Planning, Observe, Review, Publication } from "./Pages";
 const pages = {
   plan: ["Planning", Planning],
   observe: ["Observation", Observe],
   review: ["Reconstruction", Review],
+  publication: ["Publication", Publication],
 };
 function Brand() {
   return (
@@ -30,26 +31,58 @@ function Brand() {
   );
 }
 function Login({ login, message }) {
+  const navigate = useNavigate();
+  const destination = location.hash.match(/^#\/([a-z0-9-]{1,40})\//);
+  const [name, change] = useState(destination?.[1] ?? "meridian");
   const [role, set] = useState("director"),
     [password, type] = useState(""),
     [error, warn] = useState(message),
     [busy, wait] = useState(false);
   return (
-    <main className="login">
-      <div className="poster">
-        <Cover />
-        <div className="caption">
-          01　 /　 SYNTHETIC SKY SURVEY <span>Observatory series</span>
-        </div>
+    <main className="entry">
+      <div className="mast">
+        <Brand />
+        <small>Observation network</small>
+        <small>01 / Campaign entry</small>
+      </div>
+      <div className="orbit" />
+      <div className="orbit second" />
+      <div className="orbit third" />
+      <div className="hero-copy">
+        <small>One star. One moving shadow.</small>
+        <h1>
+          The night
+          <br />a star <em>disappeared.</em>
+        </h1>
       </div>
       <div className="access">
-        <Brand />
+        <div className="intro">
+          Choose where to look. Record what happened. Trace the shadow from the
+          evidence.<div>Field operations　 /　 Fall 2026</div>
+        </div>
         <form
+          className="ticket"
           onSubmit={async (e) => {
             e.preventDefault();
             wait(true);
             try {
-              login(await request("/login", "", { name: role, password }));
+              const user = await request("/login", "", {
+                name: role,
+                password,
+              });
+              if (name !== destination?.[1])
+                navigate(
+                  "/" +
+                    name +
+                    "/" +
+                    {
+                      director: "plan",
+                      observer: "observe",
+                      analyst: "review",
+                    }[role],
+                  { replace: true },
+                );
+              login(user);
             } catch (e) {
               warn(
                 e.status === 401 ? "Check your role and password." : e.message,
@@ -58,9 +91,17 @@ function Login({ login, message }) {
             }
           }}
         >
-          <small>Observatory access</small>
-          <h1>Night console</h1>
-          <p>Plan a deployment, record a transit or review the evidence.</p>
+          <small>Umbra　 /　 {role} console</small>
+          <h2>Open a campaign.</h2>
+          <label>
+            Campaign name
+            <input
+              required
+              pattern={"[a-z0-9\\-]{1,40}"}
+              value={name}
+              onChange={(e) => change(e.target.value)}
+            />
+          </label>
           <label>
             Console role
             <select value={role} onChange={(e) => set(e.target.value)}>
@@ -83,11 +124,10 @@ function Login({ login, message }) {
             />
           </label>
           <button className="primary" disabled={busy}>
-            {busy ? "Signing in…" : "Enter console　 →"}
+            {busy ? "Signing in…" : "Enter observatory　 →"}
           </button>
           <p role="alert">{error}</p>
         </form>
-        <small>Umbra　/　Optical observation network</small>
       </div>
     </main>
   );
@@ -170,15 +210,17 @@ function Console({ id, page, at }) {
   const [title, Page] = pages[page];
   const route = (k) => "/" + id + "/" + k + (at ? "?at=" + at : "");
   return (
-    <>
+    <div className={"console " + page}>
       <header>
         <Brand />
         <nav>
-          {Object.entries(pages).map(([k, [label]]) => (
-            <NavLink key={k} to={route(k)}>
-              {label}
-            </NavLink>
-          ))}
+          {Object.entries(pages)
+            .filter(([k]) => k !== "publication" || n?.phase === "Sealed")
+            .map(([k, [label]]) => (
+              <NavLink key={k} to={route(k)}>
+                {label}
+              </NavLink>
+            ))}
         </nav>
         <div className="account">
           {role} <button onClick={() => logout("")}>Sign out</button>
@@ -191,7 +233,7 @@ function Console({ id, page, at }) {
               {id}　/　{at ? "Historical v" + at : "Current"}　
               {n && "· " + n.phase + " · v" + n.version}
             </small>
-            <h1>{title}</h1>
+            <h1 className="visually-hidden">{title}</h1>
           </div>
           <form
             className="switch"
@@ -217,6 +259,44 @@ function Console({ id, page, at }) {
           >
             Return to live
           </button>
+        )}
+        {page !== "publication" && (
+          <div className="leadline">
+            <div className="headline">
+              {page === "plan" ? (
+                <>
+                  Choose your
+                  <br />
+                  <em>line of sight.</em>
+                </>
+              ) : page === "observe" ? (
+                <>
+                  What did
+                  <br />
+                  <em>you see?</em>
+                </>
+              ) : (
+                <>
+                  Read the
+                  <br />
+                  <em>shadow.</em>
+                </>
+              )}
+            </div>
+            <p>
+              {page === "plan"
+                ? n && (
+                    <>
+                      Separate possible paths with up to {n.world.limit}{" "}
+                      stations and {n.world.budget} credits. Preview a network
+                      before committing.
+                    </>
+                  )
+                : page === "observe"
+                  ? "Record what the telescope showed. Enter both contacts in local milliseconds."
+                  : "Compare candidate paths and inspect how each reading affects the verdict."}
+            </p>
+          </div>
         )}
         <div role="status">{status}</div>
         {error && (
@@ -267,7 +347,7 @@ function Console({ id, page, at }) {
           !error && "Loading campaign…"
         )}
       </main>
-    </>
+    </div>
   );
 }
 function Destination() {
