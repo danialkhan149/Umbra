@@ -5,18 +5,56 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      BASE_URL: http://127.0.0.1:8080
+      RELEASE: ${{ github.sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: npm}
       - run: npm ci
       - run: npm run check
-      - run: npm run build && npm test
-      - run: node scripts/setup.cjs && docker build -t umbra:local . && docker compose up --no-build -d --wait
-      - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/rehearsal.cjs
-      - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/load.cjs
+      - run: npm run train && git diff --exit-code data/model.json && npm run build
+      - run: node --test --test-reporter=junit tests/*.test.cjs > results.xml
+      - run: npm audit --omit=dev --audit-level=critical --json > audit.json
+      - run: node scripts/setup.cjs && docker build -t umbra:local .
+      - uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: umbra:local
+          format: json
+          output: image-scan.json
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+      - run: docker compose up --no-build -d --wait
+      - run: node --env-file=.env scripts/rehearsal.cjs && node --env-file=.env scripts/integration.cjs
+      - run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          set -a
+          source .env
+          python tests/browser.py
+      - run: node --env-file=.env scripts/load.cjs > load.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks
+          path: |
+            results.xml
+            audit.json
+            image-scan.json
+            load.json
+            evidence/*.png
       - if: always()
         run: docker compose down
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: docker save umbra:local | gzip > tested.tar.gz
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tested
+          path: tested.tar.gz
+          retention-days: 1
   publish:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: verify
@@ -25,7 +63,8 @@ jobs:
     outputs:
       image: ${{ steps.image.outputs.ref }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: tested}
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -34,15 +73,30 @@ jobs:
       - id: image
         run: |
           repo="ghcr.io/${GITHUB_REPOSITORY,,}"
-          docker build -t "$repo:$GITHUB_SHA" .
+          docker load -i tested.tar.gz
+          docker tag umbra:local "$repo:$GITHUB_SHA"
           docker push "$repo:$GITHUB_SHA"
           echo "ref=$(docker inspect --format='{{index .RepoDigests 0}}' "$repo:$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
-  deploy:
+  staging:
     if: vars.ENABLE_RELEASE == 'yes'
     needs: publish
-    runs-on: [self-hosted, umbra]
+    runs-on: [self-hosted, umbra, staging]
+    environment: staging
+    concurrency: umbra-staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: bash ops/release.sh
+        env:
+          IMAGE: ${{ needs.publish.outputs.image }}
+          RELEASE_DIR: ${{ vars.RELEASE_DIR }}
+  observatory:
+    if: vars.ENABLE_RELEASE == 'yes'
+    needs: [publish, staging]
+    runs-on: [self-hosted, umbra, observatory]
     environment: observatory
-    concurrency: umbra-release
+    concurrency: umbra-observatory
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

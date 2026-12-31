@@ -2,34 +2,34 @@
 > umbra-observatory@1.0.0 test
 > node --test tests/*.test.cjs
 
-✔ tangent (2.188044ms)
-✔ negative half rounds upward (0.581678ms)
-✔ submillisecond hit (0.347895ms)
-✔ reject duplicate (0.893579ms)
-✔ reject humidity (0.493395ms)
-✔ reject missing (0.491272ms)
-✔ reject speed (0.641319ms)
-✔ reject radius (0.408827ms)
-✔ reject weight (3.822522ms)
-✔ reject cost (1.341225ms)
-✔ all excluded (6.412002ms)
-✔ held out only (7.893578ms)
-✔ early verdict (3.660156ms)
-✔ publication (1.315015ms)
-✔ subtract clock (3.441846ms)
-✔ cloud preserves prior (0.626225ms)
-✔ revision replaces (2.345331ms)
-✔ early seal (0.550882ms)
-✔ immutable (0.400685ms)
-✔ extreme evidence (0.312011ms)
-✔ seed 17 independent subset oracle (210.20807ms)
-✔ central transit (3.548097ms)
-✔ outside disk (1.018448ms)
-✔ forecast range (0.691444ms)
-✔ initial distribution (0.471011ms)
-✔ plan budget (62.151773ms)
-✔ draft keeps previous state (13.425696ms)
-✔ duplicate site (0.703893ms)
+✔ tangent (1.150427ms)
+✔ negative half rounds upward (0.20519ms)
+✔ submillisecond hit (0.23811ms)
+✔ reject duplicate (0.554076ms)
+✔ reject humidity (2.239501ms)
+✔ reject missing (0.387335ms)
+✔ reject speed (1.403549ms)
+✔ reject radius (0.286353ms)
+✔ reject weight (0.325811ms)
+✔ reject cost (0.525985ms)
+✔ all excluded (0.565945ms)
+✔ held out only (3.158418ms)
+✔ early verdict (0.652155ms)
+✔ publication (0.929053ms)
+✔ subtract clock (1.322878ms)
+✔ cloud preserves prior (0.489149ms)
+✔ revision replaces (0.0996ms)
+✔ early seal (0.627908ms)
+✔ immutable (0.335347ms)
+✔ extreme evidence (0.665064ms)
+✔ seed 17 independent subset oracle (38.457842ms)
+✔ central transit (1.785125ms)
+✔ outside disk (0.237449ms)
+✔ forecast range (0.481517ms)
+✔ initial distribution (0.405793ms)
+✔ plan budget (16.036617ms)
+✔ draft keeps previous state (8.043684ms)
+✔ duplicate site (0.636901ms)
 ℹ tests 28
 ℹ suites 0
 ℹ pass 28
@@ -37,4 +37,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 4195.144395
+ℹ duration_ms 1144.173028

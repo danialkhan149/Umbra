@@ -145,6 +145,27 @@ class ConsoleApi {
       })),
     };
   }
+  @Get("night/:id/plans") async preview(
+    @Param("id") id: string,
+    @Query("exclude") exclude = "",
+    @Query("extra") extra = "0",
+    @Query("sites") sites?: string,
+    @Query("at") at?: string,
+  ) {
+    const state = await this.ledger.read(id, cut(at));
+    return comparePlans(
+      exclude.split(","),
+      Number(extra),
+      sites?.split(","),
+      state,
+    );
+  }
+  @Get("night/:id/score") async manual(
+    @Param("id") id: string,
+    @Query("sites") sites = "",
+  ) {
+    return evaluate((await this.ledger.read(id)).world, sites.split(","));
+  }
   @Get("search") solve(@Query("exclude") exclude = "") {
     return { model: model.version, ...search(sky, exclude.split(",")) };
   }

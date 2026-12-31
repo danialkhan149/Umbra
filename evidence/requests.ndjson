@@ -1,0 +1,6 @@
+{"request":"2d8bcca5-f040-40ab-beeb-8f5ff1ace912","node":"west","method":"POST","path":"/api/night/sky-1798706293","status":201,"seconds":0.078317288}
+{"request":"7fc66984-6eda-4b6d-889b-ce68a9f695f2","node":"west","method":"POST","path":"/api/night/sky-1798706293","status":201,"seconds":0.069173508}
+{"request":"dafa602e-3896-4fdb-b7e5-3cf252b07885","node":"west","method":"POST","path":"/api/night/sky-1798706293","status":201,"seconds":0.096377973}
+{"request":"38142746-c27d-4e37-b894-306c163c020a","node":"east","method":"POST","path":"/api/night/sky-1798706293","status":201,"seconds":0.070143746}
+{"request":"aae1276d-6370-40a8-9984-add8171cd100","node":"east","method":"POST","path":"/api/night/sky-1798706293","status":201,"seconds":0.049821447}
+{"request":"d2da3b4b-e860-42fc-962d-f28022d8a398","node":"east","method":"POST","path":"/api/night/sky-1798706293","status":201,"seconds":0.117661782}

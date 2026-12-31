@@ -1,5 +1,5 @@
 import { BadRequestException } from "@nestjs/common";
-import { ascii, evaluate, probability, search, sky, infer, model } from "./sky";
+import { ascii, evaluate, forecast, search, sky, infer, model } from "./sky";
 import { State } from "./night";
 type Plan = ReturnType<typeof evaluate>;
 function changes(base: Plan, p: Plan) {
@@ -15,25 +15,32 @@ function changes(base: Plan, p: Plan) {
       .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta)),
   };
 }
-export function compare(exclude: string[], extra: number, manual?: string[]) {
+export function compare(
+  exclude: string[],
+  extra: number,
+  manual?: string[],
+  campaign?: State,
+) {
+  const source = campaign?.world ?? sky,
+    fitted = campaign?.model ?? model;
   if (![0, 1].includes(extra))
     throw new BadRequestException("Invalid budget adjustment");
-  const world = { ...sky, budget: sky.budget + extra };
+  const world = { ...source, budget: source.budget + extra };
   function policy(min: number) {
     let left = world.budget;
     const ids: string[] = [];
     for (const s of [...world.stations].sort(
-      (a, b) => probability(b) - probability(a) || ascii(a.id, b.id),
+      (a, b) => forecast(world, b) - forecast(world, a) || ascii(a.id, b.id),
     )) {
       if (ids.length === world.limit) break;
-      if (exclude.includes(s.id) || s.cost > left || probability(s) <= min)
+      if (exclude.includes(s.id) || s.cost > left || forecast(world, s) <= min)
         continue;
       ids.push(s.id);
       left -= s.cost;
     }
     return ids.length ? evaluate(world, ids) : null;
   }
-  const original = search(sky),
+  const original = search(source),
     optimum = search(world, exclude),
     greedy = policy(-1)!,
     threshold = policy(0.7);
@@ -41,7 +48,7 @@ export function compare(exclude: string[], extra: number, manual?: string[]) {
     {
       ...world,
       forecasts: Object.fromEntries(
-        world.stations.map((s) => [s.id, model.constant]),
+        world.stations.map((s) => [s.id, fitted.constant]),
       ),
     },
     exclude,
@@ -50,7 +57,7 @@ export function compare(exclude: string[], extra: number, manual?: string[]) {
   if (plan?.sites.some((id) => exclude.includes(id)))
     throw new BadRequestException("Excluded station");
   return {
-    model: model.version,
+    model: fitted.version,
     budget: world.budget,
     original,
     optimum,

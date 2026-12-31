@@ -1,0 +1,1 @@
+{"status":"success","data":{"alerts":[{"labels":{"alertname":"ReplicaLost"},"annotations":{"summary":"Check replicas and database health, restore the missing API and confirm both targets are up."},"state":"firing","activeAt":"2026-12-31T08:37:21.567270811Z","value":"1e+00"}]}}

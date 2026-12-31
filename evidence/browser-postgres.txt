@@ -1,0 +1,3 @@
+PASS director saved and locked, observer received deployment
+PASS observer lost acknowledgement, retried, refreshed draft and reported
+PASS analyst pinned v3, returned to v5, simulated CLOUD, exported and signed out

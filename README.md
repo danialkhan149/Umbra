@@ -1,6 +1,6 @@
 # Umbra • CS-301L
 
-Use the examination paper as the operating agreement. This repository is an inherited application for fictional optical campaigns. All station coordinates, archive readings and observer identities are synthetic. Use a private repository and an isolated lab environment. Keep the original snapshot identifiable.
+Start with SUBMISSION.md. Use the examination paper as the operating agreement. This repository is an inherited application for fictional optical campaigns. All station coordinates, archive readings and observer identities are synthetic. Use a private repository and an isolated lab environment. Keep the original snapshot identifiable.
 
 ## Run on a laptop
 
@@ -19,7 +19,7 @@ Open http://127.0.0.1:3000/ in a browser. This profile uses a local SQL.js datab
 | observer | observer-local |
 | analyst | analyst-local |
 
-Enter a short lowercase campaign name and choose Open. Select sites or run Optimise. Save the plan and lock the saved selection. Use Observe from an observer session and Reconstruct from an analyst session. Sign back in after restarting the local service. Use a new campaign name for a fresh run.
+Enter a short lowercase campaign name and choose Open. Select sites or run Optimise. Save the plan and lock the saved selection. Use Observation in an observer session and Reconstruction in an analyst session. Seal on Observation as director. Sign back in after restarting the local service. Use a new campaign name for a fresh run.
 
 Run these checks from another terminal while the server is active.
 
@@ -63,6 +63,6 @@ Set BASE_URL in the second shell to http://127.0.0.1:8080 using export BASE_URL=
 
 ## Release environment
 
-The workflow runs on GitHub Actions. Use a private repository with package publishing permission. The main branch publishes to GHCR. Configure an isolated, trusted Linux runner labelled umbra with Docker Compose, curl, permission to pull the private package and the observatory environment configured for approval. Set RELEASE_DIR to a private directory outside the checkout containing a separately generated .env. Set ENABLE_RELEASE to yes only on the intended repository. The release script uses the umbra Compose project and the local ports above. Do not run it on a shared production host.
+The proposed workflow targets GitHub Actions. Use separate approval environments staging and observatory with isolated runners labelled umbra plus the environment name. Set ENABLE_RELEASE=yes only after configuring both. The workflow is unverified on GitHub. Use a private repository with package publishing permission. The main branch publishes to GHCR. Configure an isolated, trusted Linux runner labelled umbra with Docker Compose, curl, permission to pull the private package and the observatory environment configured for approval. Set RELEASE_DIR to a private directory outside the checkout containing a separately generated .env. Set ENABLE_RELEASE to yes only on the intended repository. The release script uses the umbra Compose project and the local ports above. Do not run it on a shared production host.
 
 Keep the .github directory when importing the project. Never commit a local .env, tokens, database files or exported private data. Use the exam paper for submission rules.

@@ -1,6 +1,6 @@
 # Umbra backend handoff
 
-This is the backend milestone. The supplied React shell is included unchanged so the original build command works. See README for local accounts and Docker instructions. Use Node 22.12+ or 24. Never submit .env.
+This is the backend guide for the integrated React console. See README for local accounts and Docker instructions. Use Node 22.12+ or 24. Never submit .env.
 
 ## Start and reproduce
 
@@ -39,7 +39,7 @@ Generate credentials once. Keep them locally. The setup script refuses to replac
 - GET /api/search?exclude=Bannu and GET /api/score?sites=Bannu,Dadu return planning results. GET /api/compare?extra=1&exclude=Gul&sites=Bannu,Dadu returns original, revised optimum, greedy, threshold, constant and optional manual plan. A null threshold means no deployment. Preview calls use the current catalogue and never write.
 - GET /api/night/meridian returns phase, version, frozen world, model, sites, reports, pending, posterior and verdict. Use any valid lowercase campaign slug. Append ?at=4 for history. Append /events for the journal, /review?omit=Gul for leave-one-out, /review?cloud=1 for all clouds or /export?at=4 for a portable publication. Review accepts at too. Use the stored world for old campaigns.
 - POST /api/night/meridian accepts the action bodies in data/meridian.json with a unique key and the current version added. The director saves plans, locks and seals. Only observers report. All authenticated roles can read. Preserve the same command across timeouts. A 409 requires rechecking committed state before editing. A 401 requires sign-in. Save a new plan only in Draft.
-- Poll the live campaign every five seconds in the upcoming UI. Pin historical views to a fixed version. Never overwrite a private draft with polling results.
+- Live views poll every four seconds. Pin historical views to a fixed version. Never overwrite a private draft with polling results.
 
 ## Science and checks
 
@@ -78,8 +78,8 @@ Two local Node 24 processes used PostgreSQL 17 and Redis 7 containers. Local NGI
 
 During the interrupted run west stopped about three seconds after starting the client. The restart was initiated 11 seconds later. Both nodes subsequently answered health requests. Four POST responses failed and their keys were missing. Retrying the exact commands restored one entry per key. See evidence/interrupted.json, outage.txt and recovery.txt. To repeat, stop one API during the workload, restart it, check X-Node and run node scripts/recover.cjs run.json against the same database. Use the same BASE_URL and credentials. The client records completed responses by replica. Dropped requests may have no node header.
 
-The alert definitions cover fewer than two healthy replicas for 10 s and p95 above 500 ms for one minute over a two-minute window. Check scrape targets and database health, then restore the replica. For latency check locks and cache availability. Confirm two targets and sustained p95 recovery. Grafana and alert firing remain unverified.
+The alert definitions cover fewer than two healthy replicas for 10 s and p95 above 500 ms for one minute over a two-minute window. Check scrape targets and database health, then restore the replica. For latency check locks and cache availability. Confirm two targets and sustained p95 recovery. An additional isolated run verified Grafana and triggered ReplicaLost. The alert cleared after restart. See evidence/alert.json, alert-recovered.json and grafana.png.
 
-## Scope
+## Integrated verification
 
-The inherited React console, GitHub workflow and release scripts are starting points. Frontend implementation, browser journeys, human usability feedback, protected release and rollback, monitoring screenshots, individual work record and the final exam PDF are outstanding. AI assisted with backend implementation and tests. Verify the evidence and record personal decisions before submission.
+GET /api/night/:id/plans and /score use the campaign snapshot. The former accepts the same settings as /api/compare. The latter accepts sites. Run python tests/browser.py with Playwright and Chromium installed. It uses BASE_URL, DIRECTOR_PASSWORD, OBSERVER_PASSWORD and ANALYST_PASSWORD if provided. Use local defaults only for SQL.js. It creates an isolated campaign and saves screenshots. Tests cover the three roles in separate sessions, including a 390 px observer and a 1366 px director switching to mobile. See SUBMISSION.md for outstanding work.
